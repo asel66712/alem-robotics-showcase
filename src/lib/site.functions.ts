@@ -11,9 +11,10 @@ export const getPublicSite = createServerFn({method:'GET'}).handler(async () => 
   const client = createClient<Database>(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init) => { const headers=new Headers(init?.headers); if(headers.get('Authorization')===`Bearer ${key}`) headers.delete('Authorization'); headers.set('apikey',key); return fetch(input,{...init,headers}); }}});
   const [settings,items] = await Promise.all([client.from('site_settings').select('key,value'),client.from('site_items').select('*').order('sort_order').order('id')]);
   if(settings.error || items.error) throw new Error('Content unavailable');
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   async function resolve(value:string) {
     if (!value.startsWith('site-images/')) return value;
-    const {data,error}=await client.storage.from('site-images').createSignedUrl(value.slice(12),3600);
+    const {data,error}=await supabaseAdmin.storage.from('site-images').createSignedUrl(value.slice(12),3600);
     if(error || !data) return '';
     const publicUrl=process.env['VITE_SUPABASE_URL'];
     return publicUrl ? data.signedUrl.replace(url ?? '',publicUrl) : data.signedUrl;
