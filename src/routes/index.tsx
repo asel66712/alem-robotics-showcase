@@ -33,14 +33,24 @@ function useReveal() {
   }, []);
 }
 
-function Section({ id, eyebrow, title, intro, children }: { id: string; eyebrow: string; title: string; intro?: string; children: ReactNode }) {
+function Section({ id, eyebrow, title, intro, aside, children }: { id: string; eyebrow: string; title: string; intro?: string; aside?: ReactNode; children: ReactNode }) {
+  const header = (
+    <div className="min-w-0">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">{eyebrow}</p>
+      <h2 className="text-3xl font-bold md:text-4xl">{title}</h2>
+      {intro && <p className="mt-4 leading-relaxed text-muted-foreground">{intro}</p>}
+    </div>
+  );
   return (
     <section id={id} className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-      <div className="reveal mb-12 max-w-2xl">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">{eyebrow}</p>
-        <h2 className="text-3xl font-bold md:text-4xl">{title}</h2>
-        {intro && <p className="mt-4 leading-relaxed text-muted-foreground">{intro}</p>}
-      </div>
+      {aside ? (
+        <div className="reveal mb-12 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
+          {header}
+          <div className="min-w-0">{aside}</div>
+        </div>
+      ) : (
+        <div className="reveal mb-12 max-w-2xl">{header}</div>
+      )}
       {children}
     </section>
   );
@@ -168,7 +178,13 @@ function Index() {
         </div>
       </Section>
 
-      <Section id="project" eyebrow="Инновациялық жоба" title="BIOGLOW" intro={settings.project_intro}>
+      <Section
+        id="project"
+        eyebrow="Инновациялық жоба"
+        title="BIOGLOW"
+        intro={settings.project_intro}
+        aside={settings.project_image ? <img src={settings.project_image} alt="BIOGLOW жоба макеті" className="aspect-[4/3] w-full rounded-xl object-cover ring-1 ring-primary/25" loading="lazy" /> : <Placeholder label="Жоба макетінің фотосы" className="aspect-[4/3]" />}
+      >
         <ol className="grid gap-5 md:grid-cols-2">
           {projectSteps.map((s, i) => (
             <li key={i} className={`glass reveal relative min-w-0 p-6 ${i === 4 ? "md:col-span-2" : ""}`} style={{ transitionDelay: `${i * 80}ms` }}>
