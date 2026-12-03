@@ -21,6 +21,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string
           display_name?: string
@@ -46,6 +47,7 @@ export type Database = {
           subtitle: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -74,6 +76,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -92,6 +95,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
