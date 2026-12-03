@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Robot photo controls reuse the existing three site setting keys and private image uploads so the public page and admin dashboard share one persisted source.
