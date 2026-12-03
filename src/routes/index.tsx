@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { toVideoSource } from "@/lib/video-embed";
+import { ProjectLanguageText } from "@/components/project-language-text";
 import { useEffect, useState, type ReactNode } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { nav } from "@/content/site";
@@ -173,7 +174,7 @@ function Index() {
             <li key={i} className={`glass reveal relative min-w-0 p-6 ${i === 4 ? "md:col-span-2" : ""}`} style={{ transitionDelay: `${i * 80}ms` }}>
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground">{i + 1}</span>
               <h3 className="mt-4 font-semibold">{s.title}</h3>
-              <p className="mt-2 break-words text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+              <ProjectLanguageText text={s.text} />
             </li>
           ))}
         </ol>
