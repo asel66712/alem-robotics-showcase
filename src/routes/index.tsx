@@ -168,12 +168,12 @@ function Index() {
       </Section>
 
       <Section id="project" eyebrow="Инновациялық жоба" title="BIOGLOW" intro={settings.project_intro}>
-        <ol className="grid gap-5 md:grid-cols-5">
+        <ol className="grid gap-5 md:grid-cols-2">
           {projectSteps.map((s, i) => (
-            <li key={i} className="glass reveal relative p-5" style={{ transitionDelay: `${i * 80}ms` }}>
+            <li key={i} className={`glass reveal relative min-w-0 p-6 ${i === 4 ? "md:col-span-2" : ""}`} style={{ transitionDelay: `${i * 80}ms` }}>
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground">{i + 1}</span>
               <h3 className="mt-4 font-semibold">{s.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
+              <p className="mt-2 break-words text-sm leading-relaxed text-muted-foreground">{s.text}</p>
             </li>
           ))}
         </ol>
